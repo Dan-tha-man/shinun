@@ -17,6 +17,11 @@ extension AmgiModule {
             "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
             // Keep CAS caching on; the libcxxshim warning is cosmetic (agents/known-issues.md).
             "COMPILATION_CACHE_ENABLE_CACHING": "YES",
+            // Modules link as static frameworks. A file that holds only a
+            // `DependencyKey` conformance (e.g. `DeckClient+Live.swift`) has no
+            // referenced symbol, so the linker drops it and the client falls
+            // back to its unimplemented test value at runtime.
+            "OTHER_LDFLAGS": "$(inherited) -ObjC",
         ],
         debug: ["EAGER_LINKING": "YES"],
         release: [
