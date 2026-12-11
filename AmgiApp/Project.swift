@@ -22,7 +22,7 @@ let project = Project(
             name: "AmgiApp",
             destinations: .iOS,
             product: .app,
-            bundleId: "com.amgiapp.AmgiApp",
+            bundleId: "com.danny.shinun",
             deploymentTargets: .iOS("18.0"),
             infoPlist: .file(path: "Info.plist"),
             sources: [.glob("Sources/**", excluding: ["Sources/Widgets/**", "Sources/Watch/**"])],
@@ -42,6 +42,8 @@ let project = Project(
                 .target(name: "AmgiWidget"),
             ],
             settings: .settings(base: cxxSettings.merging([
+                "DEVELOPMENT_TEAM": "QU5T5GYSGM",
+                "CODE_SIGN_STYLE": "Automatic",
                 "ASSETCATALOG_COMPILER_APPICON_NAME": "Dojang",
                 "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "Handwritten DeepTeal Midnight Celadon Persimmon",
             ]) { _, value in value })
@@ -50,7 +52,7 @@ let project = Project(
             name: "AmgiWidget",
             destinations: .iOS,
             product: .appExtension,
-            bundleId: "com.amgiapp.AmgiApp.widget",
+            bundleId: "com.danny.shinun.widget",
             deploymentTargets: .iOS("18.0"),
             infoPlist: .file(path: "Sources/Widgets/Info.plist"),
             sources: ["Sources/Widgets/**"],
@@ -59,18 +61,20 @@ let project = Project(
                 .project(target: "WidgetFeature", path: .relativeToRoot("AmgiFeatures")),
                 .sdk(name: "WidgetKit", type: .framework),
                 .sdk(name: "SwiftUI", type: .framework),
-            ]
+            ],
+            settings: .settings(base: ["DEVELOPMENT_TEAM": "QU5T5GYSGM", "CODE_SIGN_STYLE": "Automatic"])
         ),
         .target(
             name: "AmgiWatchApp",
             destinations: [.appleWatch],
             product: .app,
-            bundleId: "com.amgiapp.AmgiApp.watch",
+            bundleId: "com.danny.shinun.watch",
             deploymentTargets: .watchOS("11.0"),
             infoPlist: .extendingDefault(with: [
+                "CFBundleDisplayName": "Shinun",
                 "CFBundleShortVersionString": "$(MARKETING_VERSION)",
                 "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
-                "WKCompanionAppBundleIdentifier": "com.amgiapp.AmgiApp",
+                "WKCompanionAppBundleIdentifier": "com.danny.shinun",
             ]),
             sources: ["Sources/Watch/**"],
             dependencies: [
@@ -98,7 +102,7 @@ let project = Project(
             name: "AmgiAppTests",
             destinations: .iOS,
             product: .unitTests,
-            bundleId: "com.amgiapp.AmgiAppTests",
+            bundleId: "com.danny.shinunTests",
             deploymentTargets: .iOS("18.0"),
             sources: ["Tests/AmgiAppTests/**"],
             resources: ["Tests/AmgiAppTests/*.mp3", "Tests/AmgiAppTests/*.zip"],
@@ -109,7 +113,7 @@ let project = Project(
             name: "AmgiAppUITests",
             destinations: .iOS,
             product: .uiTests,
-            bundleId: "com.amgiapp.AmgiAppUITests",
+            bundleId: "com.danny.shinunUITests",
             deploymentTargets: .iOS("18.0"),
             sources: ["Tests/AmgiAppUITests/**"],
             dependencies: [.target(name: "AmgiApp")]

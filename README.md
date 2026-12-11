@@ -1,11 +1,15 @@
-<h1 align="center">Amgi</h1>
+<h1 align="center">Shinun</h1>
 
 <p align="center">
-  <em>암기 (amgi) — Korean for "memorization"</em>
+  <em>שינון (shinun) — Hebrew for "memorization"</em>
 </p>
 
 <p align="center">
   An open-source, offline-first Anki-compatible iOS flashcard client with sync server support.
+</p>
+
+<p align="center">
+  A fork of <a href="https://github.com/antigluten/amgi">Amgi</a> by Vladimir Gusev.
 </p>
 
 <p align="center">
