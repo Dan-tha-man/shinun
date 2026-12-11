@@ -99,8 +99,10 @@ public struct DownsampledImage<Content: View, Placeholder: View>: View {
         return DownsampledImageLoader.cached(url: url, maxPixelSize: maxPixelSize)
     }
 
+    // ZStack, not Group: Group hands `.task` to its child, and an `EmptyView`
+    // placeholder never appears, so the load never started.
     public var body: some View {
-        Group {
+        ZStack {
             if let image {
                 content(Image(decorative: image, scale: 1))
             } else {
