@@ -21,6 +21,14 @@ import WebKit
 @MainActor
 @Suite(.serialized)
 struct CardPlaybackTests {
+    /// Card audio follows the media volume. `.ambient` would let the silent
+    /// switch mute it.
+    @Test func reviewAudioIgnoresSilentSwitch() {
+        ReviewAudioSession.apply()
+        defer { ReviewAudioSession.release() }
+        #expect(AVAudioSession.sharedInstance().category == .playback)
+    }
+
     @Test(arguments: ["Hello & world!", "<b>Hello</b>&nbsp;&amp; <i>world</i>!"], [false, true])
     func nativeRenderedTTSUsesSpokenText(field: String, autoplay: Bool) async throws {
         let directory = try mediaDirectory()
@@ -55,7 +63,7 @@ struct CardPlaybackTests {
         let window = try host(webView)
         defer { window.isHidden = true }
         defer { CardWebView.dismantleWebView(webView, coordinator: coordinator) }
-        ReviewAudioSession.apply(playInSilent: true)
+        ReviewAudioSession.apply()
         defer { ReviewAudioSession.release() }
         card.updateWebView(webView, coordinator: coordinator)
         let loaded = try await wait {
@@ -89,7 +97,7 @@ struct CardPlaybackTests {
             let webView = card.makeWebView(coordinator: coordinator)
             let window = try host(webView)
             defer { window.isHidden = true; CardWebView.dismantleWebView(webView, coordinator: coordinator) }
-            ReviewAudioSession.apply(playInSilent: true)
+            ReviewAudioSession.apply()
             defer { ReviewAudioSession.release() }
             card.updateWebView(webView, coordinator: coordinator)
             try #require(try await wait {
@@ -215,7 +223,7 @@ extension CardPlaybackTests {
             let webView = question.makeWebView(coordinator: coordinator)
             let window = try host(webView)
             defer { window.isHidden = true; CardWebView.dismantleWebView(webView, coordinator: coordinator) }
-            ReviewAudioSession.apply(playInSilent: true)
+            ReviewAudioSession.apply()
             defer { ReviewAudioSession.release() }
             question.updateWebView(webView, coordinator: coordinator)
             try #require(try await wait {

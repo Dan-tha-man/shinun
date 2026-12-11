@@ -48,8 +48,6 @@ package struct ReviewView: View {
     @Shared(.appStorage(ReaderPreferences.Keys.tapLookup))
     private var tapLookup: Bool = true
 
-    @Shared(.appStorage(ReviewPreferences.Keys.playAudioInSilentMode))
-    private var playAudioInSilentMode: Bool = false
 
     @State private var session: ReviewSession
     @State private var destination: ReviewDestination?
@@ -73,7 +71,7 @@ package struct ReviewView: View {
             onDismiss: onDismiss
         )
         .task {
-            ReviewAudioSession.apply(playInSilent: playAudioInSilentMode)
+            ReviewAudioSession.apply()
             session.start()
         }
         .reviewSessionAlert("Couldn't save that review", \ReviewSession.answerError, in: session)
@@ -82,9 +80,6 @@ package struct ReviewView: View {
         // its last known counts. `start()`'s failure is not here: that gets its own
         // retry surface in `ReviewContent`, because a failure is not a finished deck.
         .reviewSessionAlert("Couldn't update the session", \ReviewSession.requeueError, in: session)
-        .onChange(of: playAudioInSilentMode) { _, newValue in
-            ReviewAudioSession.apply(playInSilent: newValue)
-        }
         .onDisappear {
             ReviewAudioSession.release()
             Task { await writeWidgetSnapshot() }

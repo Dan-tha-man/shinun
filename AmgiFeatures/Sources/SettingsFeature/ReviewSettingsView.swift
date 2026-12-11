@@ -28,14 +28,10 @@ struct ReviewSettingsView: View {
     @Shared(.appStorage(ReviewPreferences.Keys.showNextReviewTime))
     private var showNextReviewTime: Bool = true
 
-    @Shared(.appStorage(ReviewPreferences.Keys.playAudioInSilentMode))
-    private var playAudioInSilentMode: Bool = false
-
     var body: some View {
         SettingsPage {
             cardDisplaySection
             answerButtonsSection
-            audioSection
         }
         .navigationTitle("Review")
         .navigationBarTitleDisplayMode(.inline)
@@ -88,20 +84,6 @@ struct ReviewSettingsView: View {
                     systemImage: "clock",
                     tone: .info,
                     isOn: Binding($showNextReviewTime)
-                )
-            }
-        }
-    }
-
-    private var audioSection: some View {
-        Group {
-            SettingsSectionHeader(title: "Audio")
-            SettingsGroup {
-                SettingsToggleRow(
-                    title: "Play audio in silent mode",
-                    systemImage: "speaker.wave.2",
-                    tone: .learning,
-                    isOn: Binding($playAudioInSilentMode)
                 )
             }
         }
