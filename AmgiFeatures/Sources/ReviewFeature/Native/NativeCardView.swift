@@ -19,6 +19,9 @@ struct NativeCardView: View {
     let content: NativeCardContent
     let isAnswerSide: Bool
     let mediaFolder: URL?
+    /// Replays the side's `[sound:]` files. The web renderer draws its own
+    /// button inside the card; the native one needs this.
+    var onPlayAudio: (() -> Void)? = nil
 
     @Environment(\.palette) private var palette
 
@@ -36,6 +39,14 @@ struct NativeCardView: View {
                 VStack(spacing: AmgiSpacing.lg) {
                     ForEach(Array(content.blocks.enumerated()), id: \.offset) { index, block in
                         blockView(block, isFirst: index == firstTextIndex)
+                    }
+                    if let onPlayAudio, !content.audioFiles.isEmpty {
+                        Button(action: onPlayAudio) {
+                            Image(systemName: "speaker.wave.2.fill").amgiFont(.cardTitle)
+                        }
+                        .buttonStyle(.pressScale)
+                        .foregroundStyle(palette.accent)
+                        .accessibilityLabel("Play audio")
                     }
                 }
                 .frame(maxWidth: .infinity)

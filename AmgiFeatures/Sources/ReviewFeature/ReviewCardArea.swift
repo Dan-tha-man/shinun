@@ -177,7 +177,8 @@ struct ReviewCardArea: View {
             NativeCardView(
                 content: isBack ? back : front,
                 isAnswerSide: isBack,
-                mediaFolder: mediaFolder
+                mediaFolder: mediaFolder,
+                onPlayAudio: { session.bumpReplayRequest() }
             )
         case .html:
             VStack(spacing: 0) {
