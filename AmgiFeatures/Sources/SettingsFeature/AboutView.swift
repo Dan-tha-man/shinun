@@ -18,7 +18,7 @@ struct AboutView: View {
 
     var body: some View {
         SettingsPage {
-            SettingsSectionHeader(title: "Amgi")
+            SettingsSectionHeader(title: "Shinun")
             SettingsGroup {
                 SettingsValueRow(
                     title: "Version",
@@ -28,16 +28,16 @@ struct AboutView: View {
                 )
                 SettingsSeparator()
                 SettingsValueRow(
-                    title: "Korean origin",
-                    value: "암기 — memorization",
+                    title: "Hebrew origin",
+                    value: "שינון — memorization",
                     systemImage: "character.book.closed",
                     tone: .mature
                 )
                 SettingsSeparator()
-                Link(destination: URL(string: "https://github.com/antigluten/amgi")!) {
+                Link(destination: URL(string: "https://github.com/Dan-tha-man/shinun")!) {
                     SettingsValueRow(
                         title: "Source code",
-                        value: "antigluten/amgi",
+                        value: "Dan-tha-man/shinun",
                         systemImage: "chevron.left.forwardslash.chevron.right",
                         tone: .info
                     )
@@ -47,6 +47,16 @@ struct AboutView: View {
 
             SettingsSectionHeader(title: "Acknowledgements")
             SettingsGroup {
+                Link(destination: URL(string: "https://github.com/antigluten/amgi")!) {
+                    SettingsValueRow(
+                        title: "Based on",
+                        value: "antigluten/amgi",
+                        systemImage: "arrow.triangle.branch",
+                        tone: .accent
+                    )
+                }
+                .buttonStyle(.plain)
+                SettingsSeparator()
                 SettingsValueRow(
                     title: "Anki engine",
                     value: "ankitects/anki",
@@ -64,8 +74,8 @@ struct AboutView: View {
                 }
                 .buttonStyle(.plain)
             }
-            SettingsFootnote("Amgi is free software under AGPL-3.0; the full source of every release is at github.com/antigluten/amgi. It uses the official Anki Rust backend, which remains the work of its authors.")
-            SettingsFootnote("Anki is a registered trademark of Ankitects Pty Ltd. Amgi is not affiliated with or endorsed by Ankitects.")
+            SettingsFootnote("Shinun is free software under AGPL-3.0; the full source of every release is at github.com/Dan-tha-man/shinun. It is a fork of Amgi by Vladimir Gusev, and it uses the official Anki Rust backend, which remains the work of its authors.")
+            SettingsFootnote("Anki is a registered trademark of Ankitects Pty Ltd. Shinun is not affiliated with or endorsed by Ankitects.")
         }
         .navigationTitle("About")
         .navigationBarTitleDisplayMode(.inline)

@@ -41,7 +41,7 @@ private extension WelcomeFlowView {
         [
             WelcomeStep(
                 eyebrow: "Welcome to",
-                title: "Amgi",
+                title: "Shinun",
                 subtitle: "Remember everything you learn — with cards that schedule themselves."
             ),
             WelcomeStep(
