@@ -29,7 +29,7 @@ struct AboutView: View {
                 SettingsSeparator()
                 SettingsValueRow(
                     title: "Hebrew origin",
-                    value: "שינון — memorization",
+                    value: "\u{2068}שינון\u{2069} (shinun): memorization",
                     systemImage: "character.book.closed",
                     tone: .mature
                 )

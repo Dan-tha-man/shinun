@@ -1,7 +1,7 @@
 <h1 align="center">Shinun</h1>
 
 <p align="center">
-  <em>שינון (shinun) — Hebrew for "memorization"</em>
+  <em dir="ltr">⁨שינון⁩ (shinun): Hebrew for "memorization"</em>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 
 ---
 
-Amgi wraps the official [ankitects/anki](https://github.com/ankitects/anki) Rust backend via C FFI, giving you a native SwiftUI experience backed by the same battle-tested engine that powers Anki Desktop and AnkiDroid. Sync your decks with any compatible sync server (including self-hosted), study with FSRS scheduling, and keep your review history in perfect sync across all your devices.
+Shinun wraps the official [ankitects/anki](https://github.com/ankitects/anki) Rust backend via C FFI, giving you a native SwiftUI experience backed by the same battle-tested engine that powers Anki Desktop and AnkiDroid. Sync your decks with any compatible sync server (including self-hosted), study with FSRS scheduling, and keep your review history in perfect sync across all your devices.
 
 ## Screenshots
 
@@ -62,8 +62,8 @@ watchOS slice), protoc and Tuist (pinned in `mise.toml`).
 commands, plus how to run the tests.
 
 ```bash
-git clone --recursive https://github.com/antigluten/amgi.git
-cd amgi
+git clone --recursive https://github.com/Dan-tha-man/shinun.git
+cd shinun
 
 ./scripts/build-xcframework.sh            # Rust engine → xcframework
 ./scripts/generate-protos.sh              # protobuf → Swift types
@@ -72,6 +72,14 @@ mise exec -- tuist install                # resolve packages for native Xcode ta
 mise exec -- tuist generate --path AmgiApp --no-open
 open AmgiApp/AmgiApp.xcworkspace
 ```
+
+To run on your own device, change the bundle ID prefix (`com.danny.shinun`),
+the App Group (`group.com.danny.shinun`) and `DEVELOPMENT_TEAM` to your own.
+The App Group lives in four places, listed in
+`AmgiFeatures/Sources/AppCore/AppGroup.swift`.
+
+Internal names (`AmgiApp`, `AmgiFeatures`, `AmgiUI`) stay as upstream named
+them, so upstream changes merge cleanly.
 
 ## Documentation
 
@@ -128,10 +136,13 @@ The AGPL requires that if you distribute this software or run it as a network se
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines, code style, and the development setup. A list of contributors is maintained in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+Shinun is a personal fork. Issues and pull requests are welcome at [Dan-tha-man/shinun](https://github.com/Dan-tha-man/shinun/issues).
+
+Fixes that apply to Amgi itself (the engine bridge, sync, scheduling) belong upstream at [antigluten/amgi](https://github.com/antigluten/amgi), under its [CONTRIBUTING.md](CONTRIBUTING.md) and [CLA](CLA.md). Amgi's contributors are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Acknowledgments
 
+- **[Vladimir Gusev](https://github.com/antigluten)** and the [Amgi](https://github.com/antigluten/amgi) contributors. Shinun is a fork of Amgi, and almost all of this code is theirs.
 - **[Damien Elmes](https://github.com/dae)** and the [ankitects/anki](https://github.com/ankitects/anki) contributors for the Rust backend that powers this app
 - **[DreamAfar](https://github.com/DreamAfar)** for the v0.0.3 fork that contributed Image Occlusion, the multi-theme system, the Settings tab, the card template editor, retrievability stats, tag management, the rich note editor, and the GitHub Actions IPA workflow
 - **[AnkiDroid](https://github.com/ankidroid/Anki-Android)** for pioneering the Rust backend bridge pattern on mobile
