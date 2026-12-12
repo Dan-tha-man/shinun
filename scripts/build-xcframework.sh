@@ -22,13 +22,13 @@ mkdir -p "$BRIDGE_DIR/target"
 export DESCRIPTORS_BIN="$BRIDGE_DIR/target/anki_descriptors.bin"
 
 # The app only ever asks the backend for English, so skip every translated .ftl
-# (~6.8 MB of uncompressible __TEXT,__const). The patch adds the AMGI_EN_ONLY
+# (~6.8 MB of uncompressible __TEXT,__const). The patch adds the SHINUN_EN_ONLY
 # check to anki_i18n's build script; applied idempotently because the submodule
 # is pinned and `git submodule update` would drop a working-tree edit.
 PATCH="$SCRIPT_DIR/patches/anki-en-only.patch"
 git -C "$ROOT_DIR/anki-upstream" apply --reverse --check "$PATCH" 2>/dev/null \
     || git -C "$ROOT_DIR/anki-upstream" apply "$PATCH"
-export AMGI_EN_ONLY=1
+export SHINUN_EN_ONLY=1
 
 export IPHONEOS_DEPLOYMENT_TARGET="17.0"
 export WATCHOS_DEPLOYMENT_TARGET="11.0"
@@ -101,7 +101,7 @@ MODULEMAP
 <dict>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleExecutable</key><string>AnkiRustLib</string>
-    <key>CFBundleIdentifier</key><string>com.amgi.AnkiRustLib</string>
+    <key>CFBundleIdentifier</key><string>com.shinun.AnkiRustLib</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>CFBundleName</key><string>AnkiRustLib</string>
     <key>CFBundlePackageType</key><string>FMWK</string>

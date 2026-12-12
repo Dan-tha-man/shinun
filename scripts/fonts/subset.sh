@@ -4,7 +4,7 @@
 # in $1; the unhinted originals in git history before 2026-10-27 work too.
 set -euo pipefail
 SRC="${1:?usage: subset.sh <dir with NanumMyeongjo/NanumGothic -Regular.ttf>}"
-OUT="$(cd "$(dirname "$0")/../.." && pwd)/AmgiApp/Resources/Fonts"
+OUT="$(cd "$(dirname "$0")/../.." && pwd)/Shinun/Resources/Fonts"
 for f in NanumMyeongjo NanumGothic; do
   uvx --quiet --from fonttools==4.* pyftsubset "$SRC/$f-Regular.ttf" --unicodes='*' --glyphs='*' \
     --layout-features='*' --no-hinting --name-IDs='*' --notdef-outline --output-file="$OUT/$f-Regular.ttf"

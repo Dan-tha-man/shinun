@@ -18,7 +18,7 @@ are all enabled in the packages and off in the app target, so a file moving into
 a package spells out imports it used to inherit.
 
 - `public import` for a module whose types appear in public API signatures.
-- Within `AmgiFeatures`, a `*Feature` module's surface should be `package`, not
+- Within `ShinunFeatures`, a `*Feature` module's surface should be `package`, not
   `public`. `RootFeature`, `WidgetFeature` and `WatchFeature` are the only three
   linked directly by an executable target, so they are the only `*Feature`s that
   need `public` — as are the sinks the widget and watch link directly.
@@ -45,14 +45,14 @@ with the rules that package enforces. The ones that bite most often:
   edges cut a cached clean build by 27%.
 - Prefer routing shared code **down into a sink** (`AppCore`, `AppShared`,
   `ReviewCore`, `StatsCharts`) over adding a feature→feature edge.
-- `AmgiApp/Project.swift` uses directory source globs under `Sources/`.
+- `Shinun/Project.swift` uses directory source globs under `Sources/`.
   Cross-target file sharing goes through a shared module.
 
 ## Design tokens
 
 `DesignConformanceTests` scans app source for raw styling — system colors and
 fonts, hard-coded radii, `.shadow` — and fails on any non-exempt match. Style
-with the tokens (`.amgiSurface`, `.amgiAccent`, `AmgiSpacing`, `amgiFont`).
+with the tokens (`.shinunSurface`, `.shinunAccent`, `ShinunSpacing`, `shinunFont`).
 Decorative colors are tokenized; domain colors that carry meaning, like Anki's
 blue/green/red card states, stay as they are.
 
@@ -63,6 +63,6 @@ blue/green/red card states, stay as they are.
   recommended buttons for avoiding
   [ease hell](https://readbroca.com/anki/ease-hell/) for users not yet on FSRS.
 - Watch stats live in the `StatsCharts` and `WatchFeature` modules declared in
-  `AmgiFeatures/Project.swift`. Review new pages
+  `ShinunFeatures/Project.swift`. Review new pages
   for watch fit. Text may be small and wrap awkwardly,
   but every included diagram and graph must fit horizontally.

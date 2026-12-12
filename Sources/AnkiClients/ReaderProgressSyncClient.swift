@@ -43,7 +43,7 @@ extension DependencyValues {
 }
 
 /// JSON-encoded shape stored in the Anki collection config under the
-/// `amgi.reader.progress` key. Mirrors DreamAfar's manifest schema so a
+/// `shinun.reader.progress` key. Mirrors DreamAfar's manifest schema so a
 /// collection synced between forks can interoperate.
 public struct ReaderProgressManifest: Codable, Sendable, Equatable {
     public var version: Int

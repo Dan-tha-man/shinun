@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Generate `amgi-smoke-test.apkg` covering the PR 1a Reviewer Rendering Core
+Generate `shinun-smoke-test.apkg` covering the PR 1a Reviewer Rendering Core
 smoke-test checklist. Run inside the repo's smoke-test venv:
 
-    python3 -m venv /tmp/amgi-deck-venv
-    /tmp/amgi-deck-venv/bin/pip install genanki
-    /tmp/amgi-deck-venv/bin/python scripts/generate-smoke-deck.py
+    python3 -m venv /tmp/shinun-deck-venv
+    /tmp/shinun-deck-venv/bin/pip install genanki
+    /tmp/shinun-deck-venv/bin/python scripts/generate-smoke-deck.py
 
-Output: /tmp/amgi-smoke-test.apkg
+Output: /tmp/shinun-smoke-test.apkg
 
 Cards generated (one per smoke checklist item, plus a couple of variations):
 
@@ -33,15 +33,15 @@ import sys
 
 import genanki
 
-OUT_PATH = "/tmp/amgi-smoke-test.apkg"
+OUT_PATH = "/tmp/shinun-smoke-test.apkg"
 # genanki uses the basename of the source file as the in-package media name,
 # so the source filename must match the [sound:silence.mp3] reference. We
 # place it in a unique subfolder to avoid colliding with other /tmp content.
-SILENCE_DIR = "/tmp/amgi-smoke-fixtures"
+SILENCE_DIR = "/tmp/shinun-smoke-fixtures"
 SILENCE_PATH = f"{SILENCE_DIR}/silence.mp3"
 
 DECK_ID = 2026050100
-DECK_NAME = "Amgi Smoke Test"
+DECK_NAME = "Shinun Smoke Test"
 
 BASIC_MODEL_ID = 1607392319
 MATHJAX_MODEL_ID = 1607392320
@@ -78,7 +78,7 @@ def ensure_silence_mp3() -> str:
 def make_models() -> dict:
     basic = genanki.Model(
         BASIC_MODEL_ID,
-        "Amgi Smoke / Basic",
+        "Shinun Smoke / Basic",
         fields=[{"name": "Front"}, {"name": "Back"}],
         templates=[
             {
@@ -92,7 +92,7 @@ def make_models() -> dict:
 
     mathjax = genanki.Model(
         MATHJAX_MODEL_ID,
-        "Amgi Smoke / MathJax",
+        "Shinun Smoke / MathJax",
         fields=[{"name": "Front"}, {"name": "Back"}],
         templates=[
             {
@@ -106,7 +106,7 @@ def make_models() -> dict:
 
     cloze = genanki.Model(
         CLOZE_MODEL_ID,
-        "Amgi Smoke / Cloze",
+        "Shinun Smoke / Cloze",
         fields=[{"name": "Text"}, {"name": "Back Extra"}],
         templates=[
             {
@@ -121,7 +121,7 @@ def make_models() -> dict:
 
     audio = genanki.Model(
         AUDIO_MODEL_ID,
-        "Amgi Smoke / Audio",
+        "Shinun Smoke / Audio",
         fields=[{"name": "Front"}, {"name": "Back"}, {"name": "Sound"}],
         templates=[
             {
@@ -135,7 +135,7 @@ def make_models() -> dict:
 
     cloze_audio = genanki.Model(
         CLOZE_AUDIO_MODEL_ID,
-        "Amgi Smoke / Cloze + Audio",
+        "Shinun Smoke / Cloze + Audio",
         fields=[{"name": "Text"}, {"name": "Sound"}],
         templates=[
             {
@@ -150,7 +150,7 @@ def make_models() -> dict:
 
     typeans = genanki.Model(
         TYPEANS_MODEL_ID,
-        "Amgi Smoke / Type-Answer",
+        "Shinun Smoke / Type-Answer",
         fields=[{"name": "Question"}, {"name": "Answer"}],
         templates=[
             {
@@ -164,7 +164,7 @@ def make_models() -> dict:
 
     link = genanki.Model(
         LINK_MODEL_ID,
-        "Amgi Smoke / Link",
+        "Shinun Smoke / Link",
         fields=[{"name": "Front"}, {"name": "Back"}],
         templates=[
             {
@@ -245,7 +245,7 @@ def make_notes(models: dict) -> list:
         genanki.Note(
             model=models["typeans"],
             fields=[
-                "What programming language is Amgi's iOS app written in?",
+                "What programming language is Shinun's iOS app written in?",
                 "Swift",
             ],
             tags=["smoke", "type-answer"],
@@ -280,7 +280,7 @@ def main() -> int:
     print(f"  notes: {len(notes)}")
     print(f"  media: silence.mp3 ({os.path.getsize(silence)} bytes)")
     print()
-    print("Import via the Amgi app: Settings → Import → choose .apkg")
+    print("Import via the Shinun app: Settings → Import → choose .apkg")
     return 0
 
 

@@ -1,7 +1,7 @@
 //! App-only RPCs, dispatched at service 200.
 //!
 //! Everything below service 46 belongs to upstream and is routed straight to
-//! `Backend::run_service_method`. Service 200 is ours: methods that Amgi needs
+//! `Backend::run_service_method`. Service 200 is ours: methods that Shinun needs
 //! and upstream has no rpc for, implemented here so the work happens next to
 //! the collection instead of as N round trips from Swift.
 //!

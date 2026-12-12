@@ -11,7 +11,7 @@ import Security
 
 /// Sync identity (endpoint, host key, username, shard) is **per-profile**:
 /// every item is stored under `<base>__<profileID>`, where the profile id is
-/// the same `amgi.selectedUser` anchor that scopes sync prefs. Processes
+/// the same `shinun.selectedUser` anchor that scopes sync prefs. Processes
 /// without a profile registry (the watch app) resolve to "default".
 public enum KeychainHelper: Sendable {
     private static let service = "com.ankiapp.sync"

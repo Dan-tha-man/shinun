@@ -18,8 +18,8 @@ The one place setup lives. [README](../README.md) and
 ## Setup
 
 ```bash
-git clone --recursive https://github.com/antigluten/amgi.git
-cd amgi
+git clone --recursive https://github.com/Dan-tha-man/shinun.git
+cd shinun
 ```
 
 The `--recursive` matters: `anki-upstream/` is a submodule pinned to the `26.05`
@@ -48,8 +48,8 @@ mise install
 ./scripts/build-xcframework.sh          # 1. Rust engine → AnkiRustLib.xcframework
 ./scripts/generate-protos.sh            # 2. Swift protobuf types → Sources/AnkiProto/
 mise exec -- tuist install              # 3. resolve dependencies
-mise exec -- tuist generate --path AmgiApp --no-open
-open AmgiApp/AmgiApp.xcworkspace         # 4. build and run (⌘R)
+mise exec -- tuist generate --path Shinun --no-open
+open Shinun/Shinun.xcworkspace         # 4. build and run (⌘R)
 ```
 
 Step 1 cross-compiles for iOS device, iOS simulator and watchOS simulator, then
@@ -66,7 +66,7 @@ incremental.
   `Tuist/Package.resolved` pins the dependency revisions used by this workspace.
   Keep both `xctest-dynamic-overlay` and `swift-issue-reporting` pins when
   refreshing it: older Swift manifests use the former, Swift 6.4 uses the latter.
-- **`tuist generate --path AmgiApp --no-open`** — after changing
+- **`tuist generate --path Shinun --no-open`** — after changing
   any local `Project.swift`, `Tuist/ProjectDescriptionHelpers/`, or source files.
   Generated projects and the workspace are gitignored. Run install and generate on a fresh clone;
   edit the manifests rather than Xcode's generated project.
@@ -82,14 +82,14 @@ avoiding alias cycles when older and current Swift manifests share product names
 Each first-party module group declares its native library and test targets in
 its own `Project.swift`; shared settings live in `Tuist/ProjectDescriptionHelpers/`.
 Vendored EPUBKit also has a native project; its upstream SwiftPM files are kept
-for provenance and are not used by the Amgi build. Tuist also converts external
+for provenance and are not used by the Shinun build. Tuist also converts external
 packages into native Xcode targets.
 The generated `Bundle.module` accessors preserve resource access, and
 `-package-name` preserves the former packages' visibility boundaries.
 
-`Package.swift` and `AmgiReader/Package.swift` keep `AnkiBridge` usable as a
+`Package.swift` and `ShinunReader/Package.swift` keep `AnkiBridge` usable as a
 SwiftPM package outside this repo. The app build does not read them, so a target
-added to `Project.swift` or `AmgiReader/Project.swift` must be added there too.
+added to `Project.swift` or `ShinunReader/Project.swift` must be added there too.
 
 ## Tests
 
@@ -97,7 +97,7 @@ added to `Project.swift` or `AmgiReader/Project.swift` must be added there too.
 generated workspace on an iOS simulator destination:**
 
 ```bash
-xcodebuild test -workspace AmgiApp/AmgiApp.xcworkspace -scheme AmgiApp \
+xcodebuild test -workspace Shinun/Shinun.xcworkspace -scheme Shinun \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
@@ -109,7 +109,7 @@ Two things that will otherwise waste your time:
 - Boot the simulator first. Tests report as "not run" until one is booted and
   selected as the active destination.
 
-The `AmgiApp` scheme's test targets are listed in `AmgiApp/Workspace.swift`. Add
+The `Shinun` scheme's test targets are listed in `Shinun/Workspace.swift`. Add
 a new test target there.
 
 `.github/workflows/build-ipa.yml` runs only when started by hand or on a `v*` tag.
@@ -120,12 +120,12 @@ It runs no tests and does not build the watch app.
 
 ## The watch app builds separately
 
-The iOS scheme does **not** build `AmgiWatchApp`. If you touch `Sources/Watch/`,
+The iOS scheme does **not** build `ShinunWatchApp`. If you touch `Sources/Watch/`,
 `WatchFeature`, or any product the watch links (`ReviewCore`, `StatsCharts`,
 `AppCore`), build it explicitly:
 
 ```bash
-xcodebuild build -workspace AmgiApp/AmgiApp.xcworkspace -scheme AmgiWatchApp \
+xcodebuild build -workspace Shinun/Shinun.xcworkspace -scheme ShinunWatchApp \
   -destination 'generic/platform=watchOS Simulator' ARCHS=arm64
 ```
 
@@ -142,7 +142,7 @@ Three things break in tandem on a file move, so fix them in the same commit:
 
 - `DesignConformanceTests` keys its allowlist by path *and* asserts there are no
   stale entries, so a move fails it in both directions. Update `permanentlyExempt`.
-- Tests using `@testable import AmgiApp` need a second `@testable import <NewModule>`.
+- Tests using `@testable import Shinun` need a second `@testable import <NewModule>`.
 - The library modules enable `MemberImportVisibility`; the app target does not. A
   file that borrowed a transitive `import SwiftUI` from the app target has to
   spell it out once it moves.
