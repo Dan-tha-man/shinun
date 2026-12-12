@@ -1,38 +1,21 @@
 #!/usr/bin/env swift
-// Renders the alternate app icons and their Settings previews.
-// Run from the repo root: swift scripts/render-app-icons.swift
+// Renders the Shinun app icon: a white ש flashcard over a faint second card
+// on deep teal. Run from the repo root: swift scripts/render-app-icons.swift
 import CoreGraphics
 import CoreText
 import CryptoKit
 import Foundation
 
-enum Mark {
-    case pen(String, size: CGFloat)
-    case minimal
-    case corner
-}
+let ground = "#12394A"
+let ink = "#12394A"
+let card = "#FFFFFF"
+let backCard = "#9FF3EC"
 
-struct AlternateIcon {
-    let id: String
-    let mark: Mark
-    let ground: String
-    let ink: String
-}
-
-let icons: [AlternateIcon] = [
-    .init(id: "Dojang", mark: .pen("암기", size: 64), ground: "#F4EDE1", ink: "#C8372D"),
-    .init(id: "DeepTeal", mark: .minimal, ground: "#0F3B4C", ink: "#A8F7F2"),
-    .init(id: "Midnight", mark: .minimal, ground: "#1E2A5A", ink: "#FFD27A"),
-    .init(id: "Celadon", mark: .corner, ground: "#A9C8B8", ink: "#1F3B36"),
-    .init(id: "Persimmon", mark: .pen("기", size: 92), ground: "#E8743B", ink: "#FFF4E6"),
-]
-
-let iconsDir = URL(fileURLWithPath: "AmgiApp/Resources/AppIcons")
-let previewsDir = URL(fileURLWithPath: "AmgiFeatures/Sources/SettingsFeature/Resources/AppIconPreviews.xcassets")
-// Nanum Pen Script (SIL OFL 1.1), fetched rather than vendored.
-let fontSource = URL(string: "https://github.com/google/fonts/raw/main/ofl/nanumpenscript/NanumPenScript-Regular.ttf")!
-let fontSHA256 = "6f0d1ab29c7894010dc88831fb7a0a51edb79136e450344183de5b1a8b52bd43"
-let fontURL = FileManager.default.temporaryDirectory.appendingPathComponent("NanumPenScript-Regular.ttf")
+let iconDir = URL(fileURLWithPath: "AmgiApp/Resources/AppIcons/Shinun.icon")
+// Frank Ruhl Libre (SIL OFL 1.1), fetched rather than vendored.
+let fontSource = URL(string: "https://github.com/google/fonts/raw/main/ofl/frankruhllibre/FrankRuhlLibre%5Bwght%5D.ttf")!
+let fontSHA256 = "f9bf26966681037aae894b031bd0dcf2c1bfdfa128dd0640cf276fe62a338a43"
+let fontURL = FileManager.default.temporaryDirectory.appendingPathComponent("FrankRuhlLibre.ttf")
 
 func fetchFont() throws {
     if !FileManager.default.fileExists(atPath: fontURL.path) {
@@ -45,16 +28,19 @@ func fetchFont() throws {
     }
 }
 
-func penFont(size: CGFloat) -> CTFont {
+/// The variable font at its Black (900) weight.
+func blackFont(size: CGFloat) -> CTFont {
     guard let descriptors = CTFontManagerCreateFontDescriptorsFromURL(fontURL as CFURL) as? [CTFontDescriptor],
           let first = descriptors.first else { fatalError("Unreadable font at \(fontURL.path)") }
-    return CTFontCreateWithFontDescriptor(first, size, nil)
+    let weightAxis = 0x7767_6874 // 'wght'
+    let black = CTFontDescriptorCreateCopyWithVariation(first, weightAxis as CFNumber, 900)
+    return CTFontCreateWithFontDescriptor(black, size, nil)
 }
 
-// Glyph outlines in a 100×100 y-down box, centred on their ink bounds:
-// the font's em box sits well below the visible strokes.
-func penPath(_ text: String, size: CGFloat) -> CGPath {
-    let font = penFont(size: size)
+// Glyph outlines in the 100×100 y-down box, centred on their ink bounds at
+// `centre`: the font's em box sits away from the visible strokes.
+func glyphPath(_ text: String, size: CGFloat, centre: CGPoint) -> CGPath {
+    let font = blackFont(size: size)
     let line = CTLineCreateWithAttributedString(NSAttributedString(
         string: text,
         attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font]
@@ -71,9 +57,9 @@ func penPath(_ text: String, size: CGFloat) -> CGPath {
             if let outline = CTFontCreatePathForGlyph(font, glyph, &flip) { glyphs.addPath(outline) }
         }
     }
-    let ink = glyphs.boundingBoxOfPath
-    var centre = CGAffineTransform(translationX: 50 - ink.midX, y: 50 - ink.midY)
-    return glyphs.copy(using: &centre)!
+    let bounds = glyphs.boundingBoxOfPath
+    var move = CGAffineTransform(translationX: centre.x - bounds.midX, y: centre.y - bounds.midY)
+    return glyphs.copy(using: &move)!
 }
 
 func svgPathData(_ path: CGPath) -> String {
@@ -93,22 +79,6 @@ func svgPathData(_ path: CGPath) -> String {
     return commands.joined(separator: " ")
 }
 
-func markElements(_ mark: Mark, ink: String) -> String {
-    switch mark {
-    case let .pen(text, size):
-        // Same 1.5-unit marker weight as the reviewed canvas.
-        return #"<path d="\#(svgPathData(penPath(text, size: size)))" fill="\#(ink)" stroke="\#(ink)" stroke-width="1.5" stroke-linejoin="round"/>"#
-    case .minimal:
-        return #"<path d="M25 29 H55 Q55 58 23 73" fill="none" stroke="\#(ink)" stroke-width="10"/><path d="M72 17 V83" fill="none" stroke="\#(ink)" stroke-width="10"/>"#
-    case .corner:
-        return #"<path d="M26 32 H68 V74" fill="none" stroke="\#(ink)" stroke-width="13"/>"#
-    }
-}
-
-func svg(_ body: String) -> String {
-    #"<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">\#(body)</svg>"# + "\n"
-}
-
 func srgb(_ hex: String) -> String {
     let value = Int(hex.dropFirst(), radix: 16)!
     let channels = [(value >> 16) & 0xFF, (value >> 8) & 0xFF, value & 0xFF]
@@ -116,45 +86,34 @@ func srgb(_ hex: String) -> String {
     return "srgb:\(channels.joined(separator: ",")),1.00000"
 }
 
-func iconJSON(_ icon: AlternateIcon) -> [String: Any] {
-    [
-        "fill": ["solid": srgb(icon.ground)],
-        "groups": [["layers": [["glass": true, "image-name": "mark.svg", "name": "mark"]]]],
-        "supported-platforms": ["squares": "shared"],
-    ]
-}
-
 func write(_ data: Data, to url: URL) throws {
     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
     try data.write(to: url)
 }
 
-func writeJSON(_ object: Any, to url: URL) throws {
-    var data = try JSONSerialization.data(
-        withJSONObject: object, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
-    data.append(0x0A)
-    try write(data, to: url)
-}
-
-let xcodeInfo: [String: Any] = ["author": "xcode", "version": 1]
-
 try fetchFont()
 
-for icon in icons {
-    let marks = markElements(icon.mark, ink: icon.ink)
+// Cards are 47×64 units, tilted apart; the letter turns with the front card.
+let front = CGPoint(x: 50, y: 50.9)
+let letter = svgPathData(glyphPath("ש", size: 48, centre: front))
+let mark = """
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">\
+<rect x="26.4" y="17.3" width="47.2" height="63.6" rx="7.3" fill="\(backCard)" fill-opacity="0.3" transform="rotate(-11 50 49.1)"/>\
+<g transform="rotate(5 50 50.9)">\
+<rect x="26.4" y="19.1" width="47.2" height="63.6" rx="7.3" fill="\(card)"/>\
+<path d="\(letter)" fill="\(ink)"/>\
+</g></svg>
 
-    let bundle = iconsDir.appendingPathComponent("\(icon.id).icon")
-    try write(Data(svg(marks).utf8), to: bundle.appendingPathComponent("Assets/mark.svg"))
-    try writeJSON(iconJSON(icon), to: bundle.appendingPathComponent("icon.json"))
+"""
+try write(Data(mark.utf8), to: iconDir.appendingPathComponent("Assets/mark.svg"))
 
-    let imageSet = previewsDir.appendingPathComponent("\(icon.id).imageset")
-    let preview = svg(#"<rect width="100" height="100" fill="\#(icon.ground)"/>"# + marks)
-    try write(Data(preview.utf8), to: imageSet.appendingPathComponent("\(icon.id).svg"))
-    try writeJSON([
-        "images": [["filename": "\(icon.id).svg", "idiom": "universal"]],
-        "info": xcodeInfo,
-        "properties": ["preserves-vector-representation": true],
-    ], to: imageSet.appendingPathComponent("Contents.json"))
-}
-try writeJSON(["info": xcodeInfo], to: previewsDir.appendingPathComponent("Contents.json"))
-print("Rendered \(icons.count) alternate icons")
+let iconJSON: [String: Any] = [
+    "fill": ["solid": srgb(ground)],
+    "groups": [["layers": [["glass": true, "image-name": "mark.svg", "name": "mark"]]]],
+    "supported-platforms": ["circles": ["watchOS"], "squares": "shared"],
+]
+var json = try JSONSerialization.data(
+    withJSONObject: iconJSON, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
+json.append(0x0A)
+try write(json, to: iconDir.appendingPathComponent("icon.json"))
+print("Rendered \(iconDir.path)")
