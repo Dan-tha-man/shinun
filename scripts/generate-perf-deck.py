@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate `amgi-perf.anki2` — a realistically-sized collection for profiling.
+Generate `shinun-perf.anki2` — a realistically-sized collection for profiling.
 
 Sibling of `generate-smoke-deck.py`, which covers *correctness* with 8 cards.
 This one covers *performance*, where the findings only show up at scale:
@@ -13,7 +13,7 @@ Against an empty collection all three measure as zero, which reads as
 "no problem here" and is worse than not measuring at all.
 
     python3 -m venv .venv && .venv/bin/pip install genanki
-    .venv/bin/python scripts/generate-perf-deck.py --out /tmp/amgi-perf.anki2
+    .venv/bin/python scripts/generate-perf-deck.py --out /tmp/shinun-perf.anki2
 
 genanki builds the notes/cards/notetypes correctly (getting Anki's schema
 right by hand is a bad use of anyone's time); this script then opens the
@@ -248,13 +248,13 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Install into a booted simulator (app must be closed):\n"
-            "  C=$(xcrun simctl get_app_container <udid> com.amgiapp.AmgiApp data)\n"
+            "  C=$(xcrun simctl get_app_container <udid> com.danny.shinun data)\n"
             '  D="$C/Library/Application Support/AnkiCollection/default"\n'
             '  rm -f "$D"/collection.anki2-wal "$D"/collection.anki2-shm\n'
-            '  cp /tmp/amgi-perf.anki2 "$D/collection.anki2"\n'
+            '  cp /tmp/shinun-perf.anki2 "$D/collection.anki2"\n'
         ),
     )
-    ap.add_argument("--out", default="/tmp/amgi-perf.anki2")
+    ap.add_argument("--out", default="/tmp/shinun-perf.anki2")
     ap.add_argument("--notes", type=int, default=3000)
     ap.add_argument("--days", type=int, default=365, help="days of review history")
     ap.add_argument("--reviews-per-day", type=int, default=80)

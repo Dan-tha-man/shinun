@@ -6,7 +6,7 @@ index 835e108af..3f27e05c2 100644
  /// If ignore_templates is true, the templates/ folder will be ignored, on the
  /// assumption the templates were extracted from the source tree.
  fn add_translation_root(map: &mut TranslationsByLang, root: &Path, ignore_templates: bool) {
-+    if std::env::var_os("AMGI_EN_ONLY").is_some() {
++    if std::env::var_os("SHINUN_EN_ONLY").is_some() {
 +        return;
 +    }
      for entry in fs::read_dir(root).unwrap() {

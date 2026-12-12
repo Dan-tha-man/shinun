@@ -16,7 +16,7 @@ Behaviour that looks like a bug in the code you are touching, and is not.
 - **SourceKit reports errors that do not exist.** Trust `build_sim` /
   `BuildProject` over the editor.
 - **`libcxxshim.modulemap will be ignored`, three times per build.** One each
-  for `ReaderFeature`, `RootFeature` and `AmgiApp` — the Cxx chain — and six if
+  for `ReaderFeature`, `RootFeature` and `Shinun` — the Cxx chain — and six if
   you build two architectures. swift-frontend warns about its own argument: C++
   interop appends `-fmodule-map-file=…/libcxxshim.modulemap`, then CAS-backed
   caching drops every `-fmodule-map-file` and warns per dropped file. Cosmetic;
@@ -24,6 +24,6 @@ Behaviour that looks like a bug in the code you are touching, and is not.
   dependency scanner. Not silenceable — the diagnostic has no group, and the one
   lever (`COMPILATION_CACHE_ENABLE_CACHING: NO`) cannot be scoped to those
   targets and costs the whole caching win. Keep that setting enabled in
-  `AmgiApp/Project.swift`.
+  `Shinun/Project.swift`.
 - **`CODE_SIGNING_ALLOWED=NO` breaks a keychain test.** See
   `agents/build-and-verify.md`.

@@ -10,7 +10,7 @@ EPUB or dictionary file that shows the problem helps most.
 
 ## Scope
 
-Amgi renders content that it does not control: shared Anki decks (HTML and JavaScript),
+Shinun renders content that it does not control: shared Anki decks (HTML and JavaScript),
 EPUB files and Yomitan dictionary archives. A file that makes the app read data outside
 its own content, open other apps without a tap, or run code outside its web view is in
 scope.

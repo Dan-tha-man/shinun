@@ -20,9 +20,9 @@ the ground truth for "it builds", with the exceptions named below.
 
 1. If `Tuist/Package.swift` changed: `tuist install`. After
    any local `Project.swift`, `Tuist/ProjectDescriptionHelpers/` or source membership changes:
-   `tuist generate --path AmgiApp --no-open` (repository root).
+   `tuist generate --path Shinun --no-open` (repository root).
 2. `XcodeListWindows` for the `tabIdentifier` (open
-   `AmgiApp/AmgiApp.xcworkspace` in Xcode first).
+   `Shinun/Shinun.xcworkspace` in Xcode first).
 3. `BuildProject` — ground truth.
 4. On failure `GetBuildLog`; previews via `RenderPreview`; tests via
    `RunSomeTests`, with suite names from `GetTestList`.
@@ -56,11 +56,11 @@ Run the iOS suite **without** `CODE_SIGNING_ALLOWED=NO`. That flag makes
 
 ## The watch builds separately
 
-The iOS scheme does not build `AmgiWatchApp`. Changes to `Sources/Watch/`, to
+The iOS scheme does not build `ShinunWatchApp`. Changes to `Sources/Watch/`, to
 `ReviewCore` / `StatsCharts` / `AppCore`, or to target wiring need:
 
 ```bash
-xcodebuild build -workspace AmgiApp/AmgiApp.xcworkspace -scheme AmgiWatchApp \
+xcodebuild build -workspace Shinun/Shinun.xcworkspace -scheme ShinunWatchApp \
   -destination 'generic/platform=watchOS Simulator' ARCHS=arm64
 ```
 
@@ -72,7 +72,7 @@ in `scripts/build-xcframework.sh`, not a regression.
 ## Compiling one module
 
 Local modules are native targets in their own generated projects; configure the
-MCP build for `AmgiApp/AmgiApp.xcworkspace` and the relevant target. Anything
+MCP build for `Shinun/Shinun.xcworkspace` and the relevant target. Anything
 user-facing still goes through `build_sim` / `BuildProject`.
 
 ## Clean, not incremental, for a module move

@@ -11,7 +11,7 @@ let ink = "#12394A"
 let card = "#FFFFFF"
 let backCard = "#9FF3EC"
 
-let iconDir = URL(fileURLWithPath: "AmgiApp/Resources/AppIcons/Shinun.icon")
+let iconDir = URL(fileURLWithPath: "Shinun/Resources/AppIcons/Shinun.icon")
 // Frank Ruhl Libre (SIL OFL 1.1), fetched rather than vendored.
 let fontSource = URL(string: "https://github.com/google/fonts/raw/main/ofl/frankruhllibre/FrankRuhlLibre%5Bwght%5D.ttf")!
 let fontSHA256 = "f9bf26966681037aae894b031bd0dcf2c1bfdfa128dd0640cf276fe62a338a43"

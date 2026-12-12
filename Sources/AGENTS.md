@@ -15,7 +15,7 @@ Targets are declared in the repository-root `Project.swift` (`AnkiBridge`).
 | `AnkiServices` | Facades: Decks, Scheduler, Sync, Stats, Notes, Notetypes, CardRendering, ImportExport, Collection. |
 | `AnkiClients` | `@DependencyClient` structs + live values. The UI's entry point. |
 | `AnkiSync` | `KeychainHelper`, scoped per profile. |
-| `AmgiCardWeb` | WebKit card renderer host. |
+| `ShinunCardWeb` | WebKit card renderer host. |
 | `AnkiRustLib` | `.xcframework` dependency → `AnkiRustLib.xcframework`. iOS and watchOS slices. |
 
 ## Service and method IDs

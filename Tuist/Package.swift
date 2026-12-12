@@ -3,7 +3,7 @@ import PackageDescription
 
 // Local modules have their own Project.swift; only remote dependencies live here.
 let package = Package(
-    name: "AmgiDependencies",
+    name: "ShinunDependencies",
     dependencies: [
         .package(url: "https://github.com/tadija/AEXML", from: "4.7.0"),
         .package(url: "https://github.com/ZipArchive/ZipArchive", from: "2.6.0"),

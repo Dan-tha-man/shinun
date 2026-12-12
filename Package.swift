@@ -5,8 +5,8 @@ import PackageDescription
 // Opt-in debug diagnostics, off by default. ANY use of unsafeFlags opts a
 // target out of explicit-module compilation caching (commit 8fc0fa7), so these
 // are gated behind an env var instead of always-on. Turn on deliberately:
-//   AMGI_DIAGNOSTICS=1 xcodebuild ...   (or `swift build`)
-let diagnosticsEnabled = Context.environment["AMGI_DIAGNOSTICS"] != nil
+//   SHINUN_DIAGNOSTICS=1 xcodebuild ...   (or `swift build`)
+let diagnosticsEnabled = Context.environment["SHINUN_DIAGNOSTICS"] != nil
 
 // Full tier (pure-Swift targets): actor data-race checks + type-check/body timers.
 let fullDiagnosticFlags: [SwiftSetting] = diagnosticsEnabled
@@ -63,12 +63,12 @@ let interopSwiftSettings: [SwiftSetting] = [
 
 let package = Package(
     name: "AnkiBridge",
-    // Pinned to iOS 18 / macOS 15 because the sibling AmgiReader package
+    // Pinned to iOS 18 / macOS 15 because the sibling ShinunReader package
     // depends on hoshidicts, which requires macOS 15+. The app target
     // already deploys iOS 18 so this is a no-op for users.
-    // watchOS 11 added for the AmgiWatchApp target (PR #14); matches the app's
-    // watchOS deployment target and the sibling AmgiReader package's floor
-    // (AnkiClients depends on AmgiReader, which requires watchOS 11).
+    // watchOS 11 added for the ShinunWatchApp target (PR #14); matches the app's
+    // watchOS deployment target and the sibling ShinunReader package's floor
+    // (AnkiClients depends on ShinunReader, which requires watchOS 11).
     platforms: [.iOS(.v18), .macOS(.v15), .watchOS(.v11)],
     products: [
         .library(name: "AnkiKit", targets: ["AnkiKit"]),
@@ -76,7 +76,7 @@ let package = Package(
         .library(name: "AnkiServices", targets: ["AnkiServices"]),
         .library(name: "AnkiClients", targets: ["AnkiClients"]),
         .library(name: "AnkiSync", targets: ["AnkiSync"]),
-        .library(name: "AmgiCardWeb", targets: ["AmgiCardWeb"]),
+        .library(name: "ShinunCardWeb", targets: ["ShinunCardWeb"]),
     ],
     dependencies: [
         .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.0.0"),
@@ -86,7 +86,7 @@ let package = Package(
         // book/chapter/lookup model isn't entangled with Anki primitives.
         // The Anki-bridged loader (ReaderBookClient) lives in AnkiClients
         // and imports this package for its types.
-        .package(path: "AmgiReader"),
+        .package(path: "ShinunReader"),
     ],
     targets: [
         // MARK: - Rust Bridge
@@ -155,8 +155,8 @@ let package = Package(
                 "AnkiBackend",
                 "AnkiServices",
                 "AnkiSync",
-                .product(name: "Reader", package: "AmgiReader"),
-                .product(name: "ReaderEPUB", package: "AmgiReader"),
+                .product(name: "Reader", package: "ShinunReader"),
+                .product(name: "ReaderEPUB", package: "ShinunReader"),
                 .product(name: "Dependencies", package: "swift-dependencies"),
                 .product(name: "DependenciesMacros", package: "swift-dependencies"),
                 .product(name: "Logging", package: "swift-log"),
@@ -171,12 +171,12 @@ let package = Package(
             swiftSettings: sharedSwiftSettings
         ),
         .target(
-            name: "AmgiCardWeb",
+            name: "ShinunCardWeb",
             swiftSettings: sharedSwiftSettings
         ),
         .testTarget(
-            name: "AmgiCardWebTests",
-            dependencies: ["AmgiCardWeb"],
+            name: "ShinunCardWebTests",
+            dependencies: ["ShinunCardWeb"],
             swiftSettings: sharedSwiftSettings
         ),
         .testTarget(
@@ -207,7 +207,7 @@ let package = Package(
             dependencies: [
                 "AnkiClients",
                 "AnkiKit",
-                .product(name: "Reader", package: "AmgiReader"),
+                .product(name: "Reader", package: "ShinunReader"),
             ],
             swiftSettings: sharedSwiftSettings
         ),

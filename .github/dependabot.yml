@@ -9,6 +9,6 @@ updates:
     schedule:
       interval: weekly
   - package-ecosystem: swift
-    directories: [/, /AmgiFeatures, /AmgiReader, /AmgiUI, /Libraries/EPUBKit]
+    directories: [/, /ShinunFeatures, /ShinunReader, /ShinunUI, /Libraries/EPUBKit]
     schedule:
       interval: weekly

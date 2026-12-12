@@ -69,17 +69,18 @@ cd shinun
 ./scripts/generate-protos.sh              # protobuf → Swift types
 mise install                             # install the pinned Tuist version
 mise exec -- tuist install                # resolve packages for native Xcode targets
-mise exec -- tuist generate --path AmgiApp --no-open
-open AmgiApp/AmgiApp.xcworkspace
+mise exec -- tuist generate --path Shinun --no-open
+open Shinun/Shinun.xcworkspace
 ```
 
 To run on your own device, change the bundle ID prefix (`com.danny.shinun`),
 the App Group (`group.com.danny.shinun`) and `DEVELOPMENT_TEAM` to your own.
 The App Group lives in four places, listed in
-`AmgiFeatures/Sources/AppCore/AppGroup.swift`.
+`ShinunFeatures/Sources/AppCore/AppGroup.swift`.
 
-Internal names (`AmgiApp`, `AmgiFeatures`, `AmgiUI`) stay as upstream named
-them, so upstream changes merge cleanly.
+Modules, folders and types are renamed from Amgi to Shinun, so upstream Amgi
+changes need manual merging. Stored keys such as `amgi.accounts` keep the
+Amgi name so existing data still loads.
 
 ## Documentation
 
@@ -95,13 +96,13 @@ them, so upstream changes merge cleanly.
 | [Changelog](CHANGELOG.md) | What changed in each release |
 
 `AGENTS.md` at the repo root routes a coding agent to a per-package guide
-(`AmgiFeatures/AGENTS.md`, `Sources/AGENTS.md`, …) plus the reference notes in
+(`ShinunFeatures/AGENTS.md`, `Sources/AGENTS.md`, …) plus the reference notes in
 `agents/`.
 
 ## Architecture in one diagram
 
 ```
-SwiftUI feature modules (AmgiFeatures)
+SwiftUI feature modules (ShinunFeatures)
     |
 @DependencyClient structs (AnkiClients)
     |

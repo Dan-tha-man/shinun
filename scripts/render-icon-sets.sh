@@ -7,7 +7,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/scripts/icons"
-CAT="$ROOT/AmgiApp/Resources/Assets.xcassets"
+CAT="$ROOT/Shinun/Resources/Assets.xcassets"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
 for name in ${@:-DeepTeal Midnight Celadon Persimmon}; do

@@ -1,10 +1,10 @@
 import ProjectDescription
 import ProjectDescriptionHelpers
 
-let project = AmgiModule.project(
+let project = ShinunModule.project(
     "AnkiBridge",
     targets: [
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiProto",
             package: "AnkiBridge",
             dependencies: [
@@ -13,7 +13,7 @@ let project = AmgiModule.project(
             watchOS: true,
             unsafeBoundary: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiBackend",
             package: "AnkiBridge",
             dependencies: [
@@ -25,7 +25,7 @@ let project = AmgiModule.project(
             watchOS: true,
             unsafeBoundary: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiProtoBridge",
             package: "AnkiBridge",
             dependencies: [
@@ -36,7 +36,7 @@ let project = AmgiModule.project(
             ],
             watchOS: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiProtoBridgeTests",
             package: "AnkiBridge",
             dependencies: [
@@ -45,12 +45,12 @@ let project = AmgiModule.project(
             ],
             tests: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiKit",
             package: "AnkiBridge",
             watchOS: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiServices",
             package: "AnkiBridge",
             dependencies: [
@@ -65,7 +65,7 @@ let project = AmgiModule.project(
             ],
             watchOS: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiClients",
             package: "AnkiBridge",
             dependencies: [
@@ -73,15 +73,15 @@ let project = AmgiModule.project(
                 .target(name: "AnkiBackend"),
                 .target(name: "AnkiServices"),
                 .target(name: "AnkiSync"),
-                .project(target: "Reader", path: .relativeToRoot("AmgiReader")),
-                .project(target: "ReaderEPUB", path: .relativeToRoot("AmgiReader")),
+                .project(target: "Reader", path: .relativeToRoot("ShinunReader")),
+                .project(target: "ReaderEPUB", path: .relativeToRoot("ShinunReader")),
                 .external(name: "Dependencies"),
                 .external(name: "DependenciesMacros"),
                 .external(name: "Logging"),
             ],
             watchOS: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiSync",
             package: "AnkiBridge",
             dependencies: [
@@ -89,20 +89,20 @@ let project = AmgiModule.project(
             ],
             watchOS: true
         ),
-        AmgiModule.target(
-            "AmgiCardWeb",
+        ShinunModule.target(
+            "ShinunCardWeb",
             package: "AnkiBridge",
             watchOS: true
         ),
-        AmgiModule.target(
-            "AmgiCardWebTests",
+        ShinunModule.target(
+            "ShinunCardWebTests",
             package: "AnkiBridge",
             dependencies: [
-                .target(name: "AmgiCardWeb"),
+                .target(name: "ShinunCardWeb"),
             ],
             tests: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiSyncTests",
             package: "AnkiBridge",
             dependencies: [
@@ -110,7 +110,7 @@ let project = AmgiModule.project(
             ],
             tests: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiKitTests",
             package: "AnkiBridge",
             dependencies: [
@@ -118,7 +118,7 @@ let project = AmgiModule.project(
             ],
             tests: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiServicesTests",
             package: "AnkiBridge",
             dependencies: [
@@ -130,13 +130,13 @@ let project = AmgiModule.project(
             ],
             tests: true
         ),
-        AmgiModule.target(
+        ShinunModule.target(
             "AnkiClientsTests",
             package: "AnkiBridge",
             dependencies: [
                 .target(name: "AnkiClients"),
                 .target(name: "AnkiKit"),
-                .project(target: "Reader", path: .relativeToRoot("AmgiReader")),
+                .project(target: "Reader", path: .relativeToRoot("ShinunReader")),
             ],
             tests: true
         ),

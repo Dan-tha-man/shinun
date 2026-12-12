@@ -8,7 +8,7 @@ let project = Project(
             name: "EPUBKit",
             destinations: [.iPhone, .iPad, .mac, .appleWatch],
             product: .staticFramework,
-            bundleId: "com.amgiapp.EPUBKit",
+            bundleId: "com.danny.shinun.EPUBKit",
             deploymentTargets: .multiplatform(iOS: "17.0", macOS: "12.0", watchOS: "9.0"),
             sources: ["Sources/EPUBKit/**/*.swift"],
             dependencies: [
