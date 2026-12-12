@@ -39,6 +39,12 @@ import Testing
         #expect(content.blocks[1] == .divider)
     }
 
+    @Test func hrWithAttributesBecomesDivider() {
+        let content = NativeCardContent.parse(html: "a<hr id=answer>b")
+        #expect(content.blocks.count == 3)
+        #expect(content.blocks[1] == .divider)
+    }
+
     @Test func imgBecomesImageBlock() {
         let content = NativeCardContent.parse(html: "<img src=\"cat.jpg\">")
         #expect(content.blocks == [.image(filename: "cat.jpg")])

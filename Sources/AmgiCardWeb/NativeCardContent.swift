@@ -69,8 +69,9 @@ public struct NativeCardContent: Sendable, Equatable {
     private static let soundRegex = try! NSRegularExpression(pattern: #"\[sound:([^\]]+)\]"#)
 
     /// Block boundaries: standalone blocks (`<hr>`, `<img>`) and separators.
+    /// Tags take attributes: Anki's stock back template writes `<hr id=answer>`.
     private static let boundaryRegex = try! NSRegularExpression(
-        pattern: #"<hr\s*/?>|<img\b[^>]*>|<br\s*/?>|</div>|</p>|</center>"#,
+        pattern: #"<hr\b[^>]*>|<img\b[^>]*>|<br\b[^>]*>|</div>|</p>|</center>"#,
         options: [.caseInsensitive]
     )
 
