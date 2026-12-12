@@ -11,10 +11,11 @@ import Theme
 import ShinunCardWeb
 
 /// Native SwiftUI renderer for allowlist-simple cards (R11). Renders the
-/// side's parsed blocks on a radius-24 `ShinunCard` surface: the first text
-/// block is the serif headword (large on the front, reduced on the back —
-/// Anki back HTML already contains `{{FrontSide}}` plus an `<hr>` divider),
-/// remaining text blocks are body copy, `<hr>` becomes a hairline.
+/// side's parsed blocks on a radius-24 `ShinunCard` surface: on the front the
+/// first text block is the serif headword and the rest is body copy. Anki back
+/// HTML holds `{{FrontSide}}` plus an `<hr>` divider, so on the back the
+/// repeated front shrinks and the answer after the divider gets the large type.
+/// `<hr>` becomes a hairline.
 struct NativeCardView: View {
     let content: NativeCardContent
     let isAnswerSide: Bool
@@ -26,10 +27,11 @@ struct NativeCardView: View {
     @Environment(\.palette) private var palette
 
     @ScaledMetric(relativeTo: .largeTitle) private var headwordFront: CGFloat = 48
-    @ScaledMetric(relativeTo: .title) private var headwordBack: CGFloat = 34
     @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 20
-    @ScaledMetric(relativeTo: .title3) private var compactHeadword: CGFloat = 22
-    @ScaledMetric(relativeTo: .body) private var thumbnailSide: CGFloat = 52
+    @ScaledMetric(relativeTo: .title3) private var frontOnBack: CGFloat = 22
+    @ScaledMetric(relativeTo: .title) private var answerHeadword: CGFloat = 38
+    @ScaledMetric(relativeTo: .title2) private var answerBody: CGFloat = 26
+    @ScaledMetric(relativeTo: .body) private var fittedImageIdealHeight: CGFloat = 52
 
     // The fitted layout comes first so a tall image shrinks to the space left
     // after the text and the card never scrolls. Only text too long for the
@@ -51,11 +53,8 @@ struct NativeCardView: View {
             contentInsets: EdgeInsets(top: 40, leading: 24, bottom: 40, trailing: 24)
         ) {
             VStack(spacing: ShinunSpacing.lg) {
-                if let split = compactSplit {
-                    compactFront(split.front)
-                    blockList(split.rest, fitted: fitted, firstText: nil)
-                } else {
-                    blockList(content.blocks[...], fitted: fitted, firstText: firstTextIndex)
+                ForEach(Array(content.blocks.enumerated()), id: \.offset) { index, block in
+                    blockView(block, at: index, fitted: fitted)
                 }
                 if let onPlayAudio, !content.audioFiles.isEmpty {
                     Button(action: onPlayAudio) {
@@ -74,88 +73,52 @@ struct NativeCardView: View {
         .padding(.top, 8)
     }
 
-    private func blockList(
-        _ blocks: ArraySlice<NativeCardContent.Block>,
-        fitted: Bool,
-        firstText: Int?
-    ) -> some View {
-        ForEach(Array(blocks.enumerated()), id: \.offset) { offset, block in
-            blockView(block, isFirst: blocks.startIndex + offset == firstText, fitted: fitted)
-        }
-    }
-
     private var hasImage: Bool {
         content.blocks.contains(where: \.isImage)
     }
 
-    /// The back repeats the front (`{{FrontSide}}` + `<hr>`). When that front
-    /// part holds an image, it collapses to one row so the answer gets the room.
-    private var compactSplit: (
-        front: ArraySlice<NativeCardContent.Block>,
-        rest: ArraySlice<NativeCardContent.Block>
-    )? {
-        guard isAnswerSide,
-              let divider = content.blocks.firstIndex(of: .divider)
-        else { return nil }
-        let front = content.blocks[..<divider]
-        guard front.contains(where: \.isImage) else { return nil }
-        return (front, content.blocks[divider...])
+    /// Index of the first answer block on the back: after the first divider,
+    /// or the whole side when the back has no divider.
+    private var answerStart: Int? {
+        guard isAnswerSide else { return nil }
+        return content.blocks.firstIndex(of: .divider).map { $0 + 1 } ?? 0
     }
 
-    private func compactFront(_ blocks: ArraySlice<NativeCardContent.Block>) -> some View {
-        HStack(spacing: ShinunSpacing.md) {
-            ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
-                if case .image(let filename) = block {
-                    DownsampledImage(
-                        url: mediaFolder?.appendingPathComponent(filename),
-                        maxPixelSize: ShinunImagePixelSize.cover
-                    ) { image in
-                        image
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: thumbnailSide, height: thumbnailSide)
-                            .clipShape(RoundedRectangle(cornerRadius: ShinunRadius.small, style: .continuous))
-                    } placeholder: {
-                        Color.clear.frame(width: thumbnailSide, height: thumbnailSide)
-                    }
-                }
-            }
-            VStack(alignment: .leading, spacing: ShinunSpacing.xs) {
-                ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
-                    if case .text(let attributed) = block {
-                        Text(attributed)
-                            .font(.system(size: compactHeadword, weight: .semibold, design: .serif))
-                            .foregroundStyle(palette.textPrimary)
-                    }
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var firstTextIndex: Int? {
-        content.blocks.firstIndex {
+    private func firstTextIndex(from start: Int) -> Int? {
+        content.blocks[start...].firstIndex {
             if case .text = $0 { return true }
             return false
         }
     }
 
+    private func textStyle(at index: Int) -> (size: CGFloat, isHeadline: Bool) {
+        guard let answerStart else {
+            let isHeadline = index == firstTextIndex(from: 0)
+            return (isHeadline ? headwordFront : bodySize, isHeadline)
+        }
+        if index < answerStart {
+            return (frontOnBack, index == firstTextIndex(from: 0))
+        }
+        let isHeadline = index == firstTextIndex(from: answerStart)
+        return (isHeadline ? answerHeadword : answerBody, isHeadline)
+    }
+
     @ViewBuilder
-    private func blockView(_ block: NativeCardContent.Block, isFirst: Bool, fitted: Bool) -> some View {
+    private func blockView(_ block: NativeCardContent.Block, at index: Int, fitted: Bool) -> some View {
         switch block {
         case .text(let attributed):
             // One `Text` with ternary modifier arguments rather than an
             // if/else over two `Text`s: the branches differed only in font and
             // scale factor, and `_ConditionalContent` would give the same
             // block two structural identities.
+            let style = textStyle(at: index)
             Text(attributed)
                 .font(.system(
-                    size: isFirst ? (isAnswerSide ? headwordBack : headwordFront) : bodySize,
-                    weight: isFirst ? .semibold : .regular,
+                    size: style.size,
+                    weight: style.isHeadline ? .semibold : .regular,
                     design: .serif
                 ))
-                .minimumScaleFactor(isFirst ? 0.5 : 1)
+                .minimumScaleFactor(style.isHeadline ? 0.5 : 1)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(palette.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -175,7 +138,7 @@ struct NativeCardView: View {
             }
             // Fitted: a small ideal height lets `ViewThatFits` choose this
             // layout, then the image takes whatever height the text leaves.
-            .frame(minHeight: 0, idealHeight: fitted ? thumbnailSide : nil, maxHeight: fitted ? .infinity : nil)
+            .frame(minHeight: 0, idealHeight: fitted ? fittedImageIdealHeight : nil, maxHeight: fitted ? .infinity : nil)
             .layoutPriority(-1)
         case .divider:
             Rectangle()
@@ -204,7 +167,7 @@ private extension NativeCardContent.Block {
 
 #Preview("Back") {
     NativeCardView(
-        content: .parse(html: "猫<hr>cat<br><i>The cat sat on the mat.</i>"),
+        content: .parse(html: "Good evening, I'm Peter Green.<hr>ערב טוב, אני פיטר גרין.<br>erev tov, ani piter grin."),
         isAnswerSide: true,
         mediaFolder: nil
     )
