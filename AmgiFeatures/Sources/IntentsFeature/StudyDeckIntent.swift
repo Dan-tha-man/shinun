@@ -28,7 +28,7 @@ public struct StudyDeckIntent: AppIntent {
 
     public func perform() async throws -> some IntentResult & OpensIntent {
         guard let deckId = deck.deckId,
-              let url = URL(string: "amgi://review?deckId=\(deckId)")
+              let url = URL(string: "shinun://review?deckId=\(deckId)")
         else { throw AmgiIntentError.badDeckId }
         return .result(opensIntent: OpenURLIntent(url))
     }

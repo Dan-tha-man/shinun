@@ -28,6 +28,7 @@ let project = Project(
             sources: [.glob("Sources/**", excluding: ["Sources/Widgets/**", "Sources/Watch/**"])],
             resources: [
                 "Resources/Assets.xcassets",
+                "Resources/PrivacyInfo.xcprivacy",
                 "Resources/AppIcons/**",
                 .folderReference(path: "Resources/mathjax"),
                 .folderReference(path: "Resources/Review"),
@@ -44,8 +45,7 @@ let project = Project(
             settings: .settings(base: cxxSettings.merging([
                 "DEVELOPMENT_TEAM": "QU5T5GYSGM",
                 "CODE_SIGN_STYLE": "Automatic",
-                "ASSETCATALOG_COMPILER_APPICON_NAME": "Dojang",
-                "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES[sdk=iphone*]": "Handwritten DeepTeal Midnight Celadon Persimmon",
+                "ASSETCATALOG_COMPILER_APPICON_NAME": "Shinun",
             ]) { _, value in value })
         ),
         .target(
@@ -56,6 +56,7 @@ let project = Project(
             deploymentTargets: .iOS("18.0"),
             infoPlist: .file(path: "Sources/Widgets/Info.plist"),
             sources: ["Sources/Widgets/**"],
+            resources: ["Resources/PrivacyInfo.xcprivacy"],
             entitlements: .file(path: "AmgiWidget.entitlements"),
             dependencies: [
                 .project(target: "WidgetFeature", path: .relativeToRoot("AmgiFeatures")),
@@ -77,6 +78,7 @@ let project = Project(
                 "WKCompanionAppBundleIdentifier": "com.danny.shinun",
             ]),
             sources: ["Sources/Watch/**"],
+            resources: ["Resources/PrivacyInfo.xcprivacy", "Resources/AppIcons/**"],
             dependencies: [
                 .project(target: "AnkiKit", path: .relativeToRoot(".")),
                 .project(target: "Theme", path: .relativeToRoot("AmgiUI")),
@@ -94,7 +96,7 @@ let project = Project(
                 .external(name: "Sharing"),
             ],
             settings: .settings(base: [
-                "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+                "ASSETCATALOG_COMPILER_APPICON_NAME": "Shinun",
                 "SKIP_INSTALL": "YES",
             ])
         ),

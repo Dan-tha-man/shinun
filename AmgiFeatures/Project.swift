@@ -271,9 +271,6 @@ let project = AmgiModule.project(
                 .external(name: "SwiftNavigation"),
                 .external(name: "SwiftUINavigation"),
                 .external(name: "CasePaths"),
-            ],
-            resources: [
-                .glob(pattern: .relativeToManifest("Sources/SettingsFeature/Resources/**")),
             ]
         ),
         AmgiModule.target(

@@ -1,6 +1,6 @@
 {
   "fill" : {
-    "solid" : "srgb:0.95686,0.92941,0.88235,1.00000"
+    "solid" : "srgb:0.07059,0.22353,0.29020,1.00000"
   },
   "groups" : [
     {
@@ -14,6 +14,9 @@
     }
   ],
   "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
     "squares" : "shared"
   }
 }

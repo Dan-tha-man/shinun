@@ -30,7 +30,7 @@ struct LargeWidgetView: View {
         }
         .padding(AmgiSpacing.lg)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .widgetURL(URL(string: "amgi://review?deckId=\(snapshot.deckId)"))
+        .widgetURL(URL(string: "shinun://review?deckId=\(snapshot.deckId)"))
     }
 }
 

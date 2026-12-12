@@ -84,11 +84,11 @@ public struct RootView: View {
                     wordSheet = .word(link)
                     return
                 }
-                if url.scheme == "amgi", url.host == "word-settings" {
+                if url.scheme == "shinun", url.host == "word-settings" {
                     wordSheet = .settings
                     return
                 }
-                guard url.scheme == "amgi",
+                guard url.scheme == "shinun",
                       url.host == "review",
                       let deckIdStr = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                           .queryItems?.first(where: { $0.name == "deckId" })?.value,

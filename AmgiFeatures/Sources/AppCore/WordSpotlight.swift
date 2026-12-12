@@ -71,7 +71,7 @@ package struct WordSpotlightLink: Equatable, Sendable {
     }
 
     package init?(url: URL) {
-        guard url.scheme == "amgi", url.host == "word",
+        guard url.scheme == "shinun", url.host == "word",
               let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
               let profile = items.first(where: { $0.name == "profile" })?.value, !profile.isEmpty,
               let rawID = items.first(where: { $0.name == "note" })?.value,
@@ -81,7 +81,7 @@ package struct WordSpotlightLink: Equatable, Sendable {
 
     package var url: URL? {
         var components = URLComponents()
-        components.scheme = "amgi"
+        components.scheme = "shinun"
         components.host = "word"
         components.queryItems = [
             URLQueryItem(name: "profile", value: profileID),

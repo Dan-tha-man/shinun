@@ -60,9 +60,9 @@ import Testing
     @Test func linksRoundTripAndRejectMalformedIdentifiers() throws {
         let link = WordSpotlightLink(profileID: "profile two", noteID: 42)
         #expect(WordSpotlightLink(url: try #require(link.url)) == link)
-        #expect(WordSpotlightLink(url: URL(string: "amgi://word?profile=x&note=-1")!) == nil)
+        #expect(WordSpotlightLink(url: URL(string: "shinun://word?profile=x&note=-1")!) == nil)
         #expect(WordSpotlightLink(url: URL(string: "https://word?profile=x&note=42")!) == nil)
-        #expect(WordSpotlightLink(url: URL(string: "amgi://word?note=42")!) == nil)
+        #expect(WordSpotlightLink(url: URL(string: "shinun://word?note=42")!) == nil)
     }
 
     @Test func intradayRotationAndManualAdvanceSurviveRefresh() throws {

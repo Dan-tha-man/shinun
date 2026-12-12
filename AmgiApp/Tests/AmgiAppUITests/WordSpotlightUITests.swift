@@ -28,7 +28,7 @@ final class WordSpotlightUITests: XCTestCase {
 
     func testWidgetSettingsLinkOpensAndDismissesSettings() {
         let app = launchApp()
-        app.open(URL(string: "amgi://word-settings")!)
+        app.open(URL(string: "shinun://word-settings")!)
         XCTAssertTrue(app.buttons["wordSpotlight.deck"].waitForExistence(timeout: 10))
         let done = app.buttons["wordSpotlight.dismiss"]
         XCTAssertTrue(done.exists)
@@ -39,7 +39,7 @@ final class WordSpotlightUITests: XCTestCase {
     func testForeignProfileWordLinkShowsUnavailableState() {
         let app = launchApp()
         let foreignProfile = UUID().uuidString
-        app.open(URL(string: "amgi://word?profile=\(foreignProfile)&note=42")!)
+        app.open(URL(string: "shinun://word?profile=\(foreignProfile)&note=42")!)
         XCTAssertTrue(app.staticTexts["Word unavailable"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["Next word"].exists)
         XCTAssertTrue(app.buttons["wordSpotlight.dismiss"].exists)
